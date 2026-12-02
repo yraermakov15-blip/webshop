@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebShop — простой интернет-магазин</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>WebShop</h1>
+    <div class="cart-info" id="cart-info" data-testid="cart-info">
+      Корзина: <span id="cart-count">0</span> шт. / <span id="cart-total">0</span> ₽
+      <button id="open-cart-btn" data-testid="open-cart-btn">Открыть корзину</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <input type="text" id="search-input" data-testid="search-input" placeholder="Поиск товара...">
+      <select id="sort-select" data-testid="sort-select">
+        <option value="default">По умолчанию</option>
+        <option value="price-asc">Сначала дешевле</option>
+        <option value="price-desc">Сначала дороже</option>
+      </select>
+    </section>
+
+    <section id="product-list" class="product-list" data-testid="product-list">
+      <!-- товары рендерятся через script.js -->
+    </section>
+  </main>
+
+  <div id="cart-modal" class="cart-modal hidden" data-testid="cart-modal">
+    <div class="cart-modal-content">
+      <h2>Корзина</h2>
+      <ul id="cart-items" data-testid="cart-items"></ul>
+      <p>Итого: <span id="cart-modal-total">0</span> ₽</p>
+      <button id="close-cart-btn" data-testid="close-cart-btn">Закрыть</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" data-testid="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
